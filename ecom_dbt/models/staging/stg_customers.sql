@@ -10,8 +10,8 @@ renamed as (
 
     select
         customer_id
-        , first_name
-        , last_name
+        , INITCAP(first_name) as first_name
+        , INITCAP(last_name) as last_name
         , email
         , signup_date
         , city

@@ -12,7 +12,7 @@ renamed as (
         order_id
         , customer_id
         , order_date
-        , status
+        , INITCAP(trim(status)) as status
 
     from source
 
