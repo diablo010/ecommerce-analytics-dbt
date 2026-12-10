@@ -10,76 +10,76 @@ sources:
         description: ""
         columns:
           - name: customer_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: first_name
-            data_type: varchar
+            data_type: character varying(50)
             description: ""
           - name: last_name
-            data_type: varchar
+            data_type: character varying(50)
             description: ""
           - name: email
-            data_type: varchar
+            data_type: character varying(100)
             description: ""
           - name: signup_date
             data_type: date
             description: ""
           - name: city
-            data_type: varchar
+            data_type: character varying(50)
             description: ""
           - name: state
-            data_type: varchar
+            data_type: character varying(50)
             description: ""
 
       - name: order_items
         description: ""
         columns:
           - name: order_item_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: order_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: product_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: quantity
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: item_price
-            data_type: number
+            data_type: number(10,2)
             description: ""
 
       - name: orders
         description: ""
         columns:
           - name: order_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: customer_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: order_date
             data_type: date
             description: ""
           - name: status
-            data_type: varchar
+            data_type: character varying(20)
             description: ""
 
       - name: payments
         description: ""
         columns:
           - name: payment_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: order_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: payment_method
-            data_type: varchar
+            data_type: character varying(30)
             description: ""
           - name: amount
-            data_type: number
+            data_type: number(10,2)
             description: ""
           - name: payment_date
             data_type: date
@@ -89,15 +89,15 @@ sources:
         description: ""
         columns:
           - name: product_id
-            data_type: number
+            data_type: number(38,0)
             description: ""
           - name: product_name
-            data_type: varchar
+            data_type: character varying(100)
             description: ""
           - name: category
-            data_type: varchar
+            data_type: character varying(50)
             description: ""
           - name: price
-            data_type: number
+            data_type: number(10,2)
             description: ""
 
