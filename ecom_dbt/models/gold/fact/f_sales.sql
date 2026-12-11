@@ -24,12 +24,14 @@ select
     , i.quantity
     , i.item_price
     , i.order_amount
+    , {{ rupee_to_usd('i.order_amount') }} as order_amount_usd
     , d.week_of_year
     , d.month_number
     , d.month_name
     , d.quarter_number
     , d.quarter_name
     , d.year_number
+    , {{ audit_columns() }}
 from int_order_details i
 join d_date d
     on i.order_date = d.calendar_date

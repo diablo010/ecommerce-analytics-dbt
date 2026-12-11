@@ -32,14 +32,16 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   ecom_dbt:
     # Config indicated by + and applies to all files under models/example/
-    staging:
-      +schema: staging
+    bronze:
+      +schema: bronze
       +materialized: view
 
-    int:
-      +schema: int
+    silver:
+      +schema: silver
       +materialized: table
 
-    marts:
-      +schema: marts
+    gold:
+      +schema: gold
       +materialized: table
+      +contract:
+        enforced: true

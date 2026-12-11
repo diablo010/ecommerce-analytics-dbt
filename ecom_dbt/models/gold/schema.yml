@@ -1,0 +1,321 @@
+version: 2
+
+models:
+  - name: f_orders
+    description: ""
+    columns:
+      - name: order_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+          
+      - name: customer_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+
+      - name: customer_name
+        data_type: character varying(301)
+        description: ""
+
+      - name: order_date
+        data_type: date
+        description: ""
+
+      - name: status
+        data_type: character varying(60)
+        description: ""
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Completed', 'Cancelled', 'Returned']
+
+      - name: product_id
+        data_type: number(38,0)
+        description: ""
+
+      - name: product_name
+        data_type: character varying(100)
+        description: ""
+
+      - name: product_category
+        data_type: character varying(50)
+        description: ""
+
+      - name: quantity
+        data_type: number(38,0)
+        description: ""
+
+      - name: item_price
+        data_type: number(10,2)
+        description: ""
+
+      - name: order_amount
+        data_type: number(38,2)
+        description: ""
+
+  - name: f_sales
+    description: ""
+    columns:
+      - name: order_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+          
+      - name: customer_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+
+      - name: product_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null
+
+      - name: order_date
+        data_type: date
+        description: ""
+
+      - name: quantity
+        data_type: number(38,0)
+        description: ""
+
+      - name: item_price
+        data_type: number(10,2)
+        description: ""
+
+      - name: order_amount
+        data_type: number(38,2)
+        description: ""
+
+      - name: order_amount_usd
+        data_type: number(38,2)
+        description: ""
+
+      - name: week_of_year
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_name
+        data_type: character varying(3)
+        description: ""
+
+      - name: quarter_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: quarter_name
+        data_type: character varying(16777216)
+        description: ""
+
+      - name: year_number
+        data_type: number(4,0)
+        description: ""
+
+  - name: f_sales_incremental
+    description: ""
+    columns:
+      - name: order_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+
+      - name: customer_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouse    
+          
+      - name: product_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+
+      - name: order_date
+        data_type: date
+        description: ""
+
+      - name: quantity
+        data_type: number(38,0)
+        description: ""
+
+      - name: item_price
+        data_type: number(10,2)
+        description: ""
+
+      - name: order_amount
+        data_type: number(38,2)
+        description: ""
+
+      - name: order_amount_usd
+        data_type: number(38,2)
+        description: ""
+
+      - name: week_of_year
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_name
+        data_type: character varying(3)
+        description: ""
+
+      - name: quarter_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: quarter_name
+        data_type: character varying(16777216)
+        description: ""
+
+      - name: year_number
+        data_type: number(4,0)
+        description: ""
+
+  - name: d_customer
+    description: ""
+    columns:
+      - name: customer_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+
+      - name: first_name
+        data_type: character varying(150)
+        description: ""
+
+      - name: last_name
+        data_type: character varying(150)
+        description: ""
+
+      - name: customer_name
+        data_type: character varying(301)
+        description: ""
+
+      - name: email
+        data_type: character varying(100)
+        description: ""
+
+      - name: signup_date
+        data_type: date
+        description: ""
+
+      - name: city
+        data_type: character varying(50)
+        description: ""
+
+      - name: state
+        data_type: character varying(50)
+        description: ""
+
+      - name: elt_dt_insert
+        data_type: timestamp_ltz
+        description: ""
+
+  - name: d_date
+    description: ""
+    columns:
+      - name: date_sk
+        data_type: number(38,0)
+        description: ""
+
+      - name: calendar_date
+        data_type: date
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+
+      - name: day_of_month
+        data_type: number(2,0)
+        description: ""
+
+      - name: day_name
+        data_type: character varying(3)
+        description: ""
+
+      - name: day_of_week
+        data_type: number(2,0)
+        description: ""
+
+      - name: week_of_year
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: month_name
+        data_type: character varying(3)
+        description: ""
+
+      - name: quarter_number
+        data_type: number(2,0)
+        description: ""
+
+      - name: quarter_name
+        data_type: character varying(16777216)
+        description: ""
+
+      - name: year_number
+        data_type: number(4,0)
+        description: ""
+
+      - name: is_weekend
+        data_type: boolean
+        description: ""
+
+      - name: is_month_end
+        data_type: boolean
+        description: ""
+
+  - name: d_product
+    description: ""
+    columns:
+      - name: product_id
+        data_type: number(38,0)
+        description: ""
+        constraints:
+          - type: not_null      # Enforced at build time on most warehouses
+        data_tests:
+          - unique              # Runs your exact GROUP BY / HAVING COUNT(*) > 1 
+
+      - name: product_name
+        data_type: character varying(100)
+        description: ""
+
+      - name: category
+        data_type: character varying(50)
+        description: ""
+
+      - name: price
+        data_type: number(10,2)
+        description: ""
+
