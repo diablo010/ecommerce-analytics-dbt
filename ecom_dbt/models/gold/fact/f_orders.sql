@@ -21,4 +21,5 @@ select
     , quantity
     , item_price
     , order_amount
+    , {{ audit_columns() }}
 from int_order_details
